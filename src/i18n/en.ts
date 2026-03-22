@@ -5,7 +5,11 @@ export default {
     experience: 'Experience',
     projects: 'Projects',
     interests: 'Interests',
-    contact: 'Contact'
+    contact: 'Contact',
+    lightMode: 'Light Mode',
+    darkMode: 'Dark Mode',
+    selectLanguage: 'Select Language',
+    menu: 'Menu'
   },
   intro: {
     title: '👋 Hi! I\'m a bilingual data consultant specializing in <strong>data engineering, machine learning, and cloud solutions</strong>. I\'ve worked across multiple industries, building scalable data-driven solutions. Always learning, always innovating 💡',
@@ -74,6 +78,10 @@ export default {
       title: 'AereoUSB',
       description: 'AereoUSB is a Java-based airline management system developed as part of a Data Structures course. The project leverages various data structures to efficiently handle key airline resources, including fleet, crew, pilots, and flights. By ensuring clear and structured communication between agents and customers, AereoUSB enhances ticket purchasing, optimizes operations, and provides a reliable data management framework for airline services.'
     },
+    climateloop: {
+      title: 'Climate Loop',
+      description: 'An AI-powered platform that transforms climate data into life-saving alerts and actionable guidance. Climate Loop combines real-time climate predictions, IoT sensor networks, official meteorological alerts, and community-generated reports to provide clear, accessible warnings for extreme weather events. The platform uses Machine Learning for weather forecasting, Generative AI for multilingual translations, and advanced computer vision for data validation, helping vulnerable communities make informed decisions during climate emergencies.'
+    },
     tags: {
       portfolio: {
         react: 'React',
@@ -120,6 +128,16 @@ export default {
         java: 'Java',
         structures: 'Data Structures',
         management: 'Management System'
+      },
+      climateloop: {
+        python: 'Python',
+        ml: 'Machine Learning',
+        ai: 'Generative AI',
+        iot: 'IoT',
+        climate: 'Climate Data',
+        cloudml: 'Cloud ML',
+        alerts: 'Real-time Alerts',
+        cv: 'Computer Vision'
       }
     }
   },
@@ -181,7 +199,9 @@ export default {
     },
     language: {
       en: 'English',
-      es: 'Spanish'
+      es: 'Spanish',
+      de: 'German',
+      fr: 'French'
     }
   }
 };
