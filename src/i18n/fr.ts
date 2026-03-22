@@ -78,6 +78,10 @@ export default {
       title: 'AereoUSB',
       description: 'AereoUSB est un système de gestion de compagnie aérienne basé sur Java développé dans le cadre d\'un cours de Structures de Données. Le projet exploite diverses structures de données pour gérer efficacement les ressources clés de la compagnie aérienne, notamment la flotte, l\'équipage, les pilotes et les vols. En assurant une communication claire et structurée entre les agents et les clients, AereoUSB améliore l\'achat de billets, optimise les opérations et fournit un cadre de gestion des données fiable pour les services de compagnie aérienne.'
     },
+    climateloop: {
+      title: 'Climate Loop',
+      description: 'Une plateforme alimentée par l\'IA qui transforme les données climatiques en alertes et en orientations exploitables qui sauvent des vies. Climate Loop combine les prévisions climatiques en temps réel, les réseaux de capteurs IoT, les alertes météorologiques officielles et les rapports générés par la communauté pour fournir des avertissements clairs et accessibles sur les événements climatiques extrêmes. La plateforme utilise l\'Apprentissage Automatique pour les prévisions météorologiques, l\'IA Générative pour les traductions multilingues et la vision par ordinateur avancée pour la validation des données, aidant les communautés vulnérables à prendre des décisions éclairées lors des urgences climatiques.'
+    },
     tags: {
       portfolio: {
         react: 'React',
@@ -124,6 +128,16 @@ export default {
         java: 'Java',
         structures: 'Structures de Données',
         management: 'Système de Gestion'
+      },
+      climateloop: {
+        python: 'Python',
+        ml: 'Apprentissage Automatique',
+        ai: 'IA Générative',
+        iot: 'IoT',
+        climate: 'Données Climatiques',
+        cloudml: 'Cloud ML',
+        alerts: 'Alertes en Temps Réel',
+        cv: 'Vision par Ordinateur'
       }
     }
   },

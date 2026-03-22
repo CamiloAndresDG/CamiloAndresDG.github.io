@@ -78,6 +78,10 @@ export default {
       title: 'AereoUSB',
       description: 'AereoUSB ist ein Java-basiertes Fluglinien-Managementsystem, das als Teil eines Datenstrukturen-Kurses entwickelt wurde. Das Projekt nutzt verschiedene Datenstrukturen, um wichtige Fluglinien-Ressourcen wie Flotte, Besatzung, Piloten und Flüge effizient zu verwalten. Durch die Gewährleistung einer klaren und strukturierten Kommunikation zwischen Agenten und Kunden verbessert AereoUSB den Ticketkauf, optimiert den Betrieb und bietet einen zuverlässigen Datenmanagement-Rahmen für Fluglinien-Services.'
     },
+    climateloop: {
+      title: 'Climate Loop',
+      description: 'Eine KI-gestützte Plattform, die Klimadaten in lebensrettende Warnungen und handlungsrelevante Anleitungen umwandelt. Climate Loop kombiniert Echtzeit-Klimavorhersagen, IoT-Sensornetzwerke, offizielle meteorologische Warnungen und von der Gemeinschaft erstellte Berichte, um klare und zugängliche Warnungen vor extremen Wetterereignissen bereitzustellen. Die Plattform nutzt Maschinelles Lernen für Wettervorhersagen, Generative KI für mehrsprachige Übersetzungen und fortgeschrittene Computer Vision zur Datenvalidierung und hilft gefährdeten Gemeinschaften, während Klimanotsituationen informierte Entscheidungen zu treffen.'
+    },
     tags: {
       portfolio: {
         react: 'React',
@@ -124,6 +128,16 @@ export default {
         java: 'Java',
         structures: 'Datenstrukturen',
         management: 'Managementsystem'
+      },
+      climateloop: {
+        python: 'Python',
+        ml: 'Maschinelles Lernen',
+        ai: 'Generative KI',
+        iot: 'IoT',
+        climate: 'Klimadaten',
+        cloudml: 'Cloud ML',
+        alerts: 'Echtzeit-Warnungen',
+        cv: 'Computer Vision'
       }
     }
   },

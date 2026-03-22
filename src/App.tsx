@@ -690,6 +690,37 @@ function App() {
                 ]
               },
               {
+                title: t('projects.climateloop.title'),
+                description: t('projects.climateloop.description'),
+                github: "https://github.com/climateloop/technical-evaluation",
+                liveUrl: "https://climate-loop.com/",
+                liveUrlLabel: "View App",
+                icon: "https://raw.githubusercontent.com/climateloop/technical-evaluation/main/docs/assets/climateloop_transparent.png",
+                tags: [
+                  t('projects.tags.climateloop.python'),
+                  t('projects.tags.climateloop.ml'),
+                  t('projects.tags.climateloop.ai'),
+                  t('projects.tags.climateloop.iot'),
+                  t('projects.tags.climateloop.climate'),
+                  t('projects.tags.climateloop.cloudml'),
+                  t('projects.tags.climateloop.alerts'),
+                  t('projects.tags.climateloop.cv')
+                ]
+              },
+              {
+                title: t('projects.seniortraining.title'),
+                description: t('projects.seniortraining.description'),
+                github: "https://github.com/CamiloAndresDG/SeniorTrAIning",
+                icon: "https://raw.githubusercontent.com/CamiloAndresDG/SeniorTrAIning/main/img/logoF.png",
+                tags: [
+                  t('projects.tags.seniortraining.python'),
+                  t('projects.tags.seniortraining.ml'),
+                  t('projects.tags.seniortraining.gamification'),
+                  t('projects.tags.seniortraining.health'),
+                  t('projects.tags.seniortraining.ethics')
+                ]
+              },
+              {
                 title: t('projects.vocalmind.title'),
                 description: t('projects.vocalmind.description'),
                 github: "https://github.com/CamiloAndresDG/VocalMind",
@@ -706,6 +737,8 @@ function App() {
                 title: t('projects.neuralcrime.title'),
                 description: t('projects.neuralcrime.description'),
                 github: "https://github.com/CamiloAndresDG/Crime_Prediction_LA",
+                liveUrl: "https://neuralcrime.vercel.app/",
+                liveUrlLabel: "View Web",
                 icon: "https://raw.githubusercontent.com/CamiloAndresDG/Crime_Prediction_LA/main/Neural_Crime_Icon.png",
                 tags: [
                   t('projects.tags.neuralcrime.python'),
@@ -717,19 +750,6 @@ function App() {
                   t('projects.tags.neuralcrime.analysis'),
                   t('projects.tags.neuralcrime.prediction'),
                   t('projects.tags.neuralcrime.safety')
-                ]
-              },
-              {
-                title: t('projects.seniortraining.title'),
-                description: t('projects.seniortraining.description'),
-                github: "https://github.com/CamiloAndresDG/SeniorTrAIning",
-                icon: "https://raw.githubusercontent.com/CamiloAndresDG/SeniorTrAIning/main/img/logoF.png",
-                tags: [
-                  t('projects.tags.seniortraining.python'),
-                  t('projects.tags.seniortraining.ml'),
-                  t('projects.tags.seniortraining.gamification'),
-                  t('projects.tags.seniortraining.health'),
-                  t('projects.tags.seniortraining.ethics')
                 ]
               },
               {
@@ -798,11 +818,22 @@ function App() {
                       </motion.span>
                     ))}
                   </div>
-                  <div 
-                    dangerouslySetInnerHTML={{ __html: t('projects.viewOnGithub') }}
-                    onClick={() => window.open(project.github, '_blank', 'noopener,noreferrer')}
-                    className="inline-flex items-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white cursor-pointer"
-                  />
+                  <div className="flex gap-4 flex-wrap">
+                    {project.liveUrl && (
+                      <div 
+                        onClick={() => window.open(project.liveUrl, '_blank', 'noopener,noreferrer')}
+                        className="inline-flex items-center text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 cursor-pointer font-medium"
+                      >
+                        {project.liveUrlLabel}
+                        <ExternalLink size={14} className="ml-1" />
+                      </div>
+                    )}
+                    <div 
+                      dangerouslySetInnerHTML={{ __html: t('projects.viewOnGithub') }}
+                      onClick={() => window.open(project.github, '_blank', 'noopener,noreferrer')}
+                      className="inline-flex items-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white cursor-pointer"
+                    />
+                  </div>
                 </div>
               </motion.div>
             ))}
