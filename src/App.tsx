@@ -287,7 +287,7 @@ function App() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <ScrollFloatText className="text-6xl font-light text-white dark:text-white mb-8">
+          <ScrollFloatText className="text-6xl font-normal text-white dark:text-white mb-8">
             Camilo
             <motion.div 
               className="inline-block mx-4"
@@ -382,7 +382,7 @@ function App() {
         viewport={{ once: true }}
       >
         <div className="max-w-4xl mx-auto px-4">
-          <ScrollFloatText className="text-3xl font-light text-center mb-16 text-gray-900 dark:text-white">
+          <ScrollFloatText className="text-3xl font-normal text-center mb-16 text-gray-900 dark:text-white">
             {t('about.title')}
           </ScrollFloatText>
           <motion.div 
@@ -466,7 +466,7 @@ function App() {
         viewport={{ once: true }}
       >
         <div className="max-w-4xl mx-auto px-4">
-          <ScrollFloatText className="text-3xl font-light text-center mb-16 text-gray-900 dark:text-white">
+          <ScrollFloatText className="text-3xl font-normal text-center mb-16 text-gray-900 dark:text-white">
             {t('experience.title')}
           </ScrollFloatText>
           <div className="space-y-12">
@@ -491,7 +491,7 @@ function App() {
               },
               {
                 company: "Publicis Sapient",
-                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/PS_Logo_RGB.svg/1200px-PS_Logo_RGB.svg.png",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/PS_Logo_RGB.svg/960px-PS_Logo_RGB.svg.png?_=20190329101720",
                 website: "https://www.publicissapient.com/",
                 title: t('experience.publicis.title'),
                 period: t('experience.publicis.period'),
@@ -500,7 +500,7 @@ function App() {
               },
               {
                 company: "EY",
-                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/EY_logo_2019.svg/1200px-EY_logo_2019.svg.png",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/EY_logo_2019.svg/3840px-EY_logo_2019.svg.png",
                 website: "https://www.ey.com/",
                 title: t('experience.ey.title'),
                 period: t('experience.ey.period'),
@@ -590,8 +590,8 @@ function App() {
         </div>
       </motion.section>
 
-      <motion.section 
-        id="latest_project" 
+      <motion.section
+        id="certifications"
         className="py-20 bg-gray-50 dark:bg-gray-800"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -599,7 +599,91 @@ function App() {
         viewport={{ once: true }}
       >
         <div className="max-w-6xl mx-auto px-4">
-          <ScrollFloatText className="text-3xl font-light text-center mb-16 text-gray-900 dark:text-white">
+          <ScrollFloatText className="text-3xl font-normal text-center mb-16 text-gray-900 dark:text-white">
+            {t('certifications.title')}
+          </ScrollFloatText>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {[
+              {
+                title: t('certifications.databricksMlAssociate.title'),
+                issuer: t('certifications.databricksMlAssociate.issuer'),
+                link: 'https://credentials.databricks.com/6773e831-c0b5-4c95-8e74-10e7d52ecad2#acc.3VbhDkJX',
+                badge: 'https://templates.images.credential.net/17613125958860966833828796654833.png'
+              },
+              {
+                title: t('certifications.databricksProfessional.title'),
+                issuer: t('certifications.databricksProfessional.issuer'),
+                link: 'https://www.credential.net/049cb8d4-be22-477d-aefd-3617d76dadd2#acc.wA6JXmDF',
+                badge: 'https://templates.images.credential.net/17613142169854613128812680335273.png'
+              },
+              {
+                title: t('certifications.databricksAssociate.title'),
+                issuer: t('certifications.databricksAssociate.issuer'),
+                link: 'https://credentials.databricks.com/c5ed2531-59cd-432d-9787-cba926b95063#acc.uc6rf2U9',
+                badge: 'https://templates.images.credential.net/17613128948123067507712718351377.png'
+              },
+              {
+                title: t('certifications.azureFundamentals.title'),
+                issuer: t('certifications.azureFundamentals.issuer'),
+                link: 'https://learn.microsoft.com/en-us/users/camiloandrsdazgmez-7860/credentials/7ce07c410f9b8aa0?ref=https%3A%2F%2Fwww.linkedin.com%2F',
+                badge: 'https://learn.microsoft.com/en-us/media/learn/certification/badges/microsoft-certified-fundamentals-badge.svg'
+              },
+              {
+                title: t('certifications.linguaskill.title'),
+                issuer: t('certifications.linguaskill.issuer'),
+                link: 'https://www.cambridgeenglish.org/es/exams-and-tests/',
+                badge: 'https://vectorseek.com/wp-content/uploads/2023/08/Cambridge-English-Language-Assessment-Logo-Vector.svg-.png',
+                whiteBackground: true
+              }
+            ].map((certification, index) => (
+              <motion.a
+                key={certification.title}
+                href={certification.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all p-6"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -4 }}
+              >
+                <div className="flex flex-col items-center text-center h-full">
+                  <div className={`mb-5 rounded-lg w-full min-h-[10rem] flex items-center justify-center ${certification.whiteBackground ? 'bg-white p-3' : ''}`}>
+                    <img
+                      src={certification.badge}
+                      alt={certification.title}
+                      className="h-32 md:h-36 w-auto object-contain mx-auto"
+                      loading="lazy"
+                    />
+                  </div>
+                  <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+                    {certification.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                    {certification.issuer}
+                  </p>
+                  <span className="mt-auto inline-flex items-center text-blue-600 dark:text-blue-400 group-hover:text-blue-700 dark:group-hover:text-blue-300">
+                    {t('certifications.viewCertification')}
+                    <ExternalLink size={16} className="ml-2" />
+                  </span>
+                </div>
+              </motion.a>
+            ))}
+          </div>
+        </div>
+      </motion.section>
+
+      <motion.section 
+        id="latest_project" 
+        className="py-20 bg-white dark:bg-gray-900"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+      >
+        <div className="max-w-6xl mx-auto px-4">
+          <ScrollFloatText className="text-3xl font-normal text-center mb-16 text-gray-900 dark:text-white">
             {t('projects.featured.title')}
           </ScrollFloatText>
           <motion.div 
@@ -615,8 +699,8 @@ function App() {
               transition={{ duration: 0.2 }}
             >
               <img
-                src="/CaptureWebPage.png"
-                alt="Portfolio Website"
+                src="https://raw.githubusercontent.com/climateloop/technical-evaluation/main/docs/assets/climateloop_transparent.png"
+                alt="Climate Loop"
                 className="rounded-lg shadow-xl w-full"
                 loading="lazy"
               />
@@ -635,7 +719,7 @@ function App() {
                 transition={{ duration: 0.3, delay: 0.3 }}
                 viewport={{ once: true }}
               >
-                {t('projects.portfolio.title')}
+                {t('projects.climateloop.title')}
               </motion.h3>
               <motion.p 
                 className="text-gray-700 dark:text-gray-300 mb-6"
@@ -644,10 +728,10 @@ function App() {
                 transition={{ duration: 0.3, delay: 0.4 }}
                 viewport={{ once: true }}
               >
-                {t('projects.portfolio.description')}
+                {t('projects.climateloop.description')}
               </motion.p>
               <motion.a 
-                href="https://github.com/CamiloAndresDG/CamiloAndresDG.github.io"
+                href="https://github.com/climateloop/technical-evaluation"
                 className="inline-flex items-center text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -662,33 +746,19 @@ function App() {
       </motion.section>
 
       <motion.section 
-        id="latest_project" 
-        className="py-20 bg-white dark:bg-gray-900"
+        id="projects" 
+        className="py-20 bg-gray-50 dark:bg-gray-800"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
         viewport={{ once: true }}
       >
         <div className="max-w-6xl mx-auto px-4">
-          <ScrollFloatText className="text-3xl font-light text-center mb-16 text-gray-900 dark:text-white">
+          <ScrollFloatText className="text-3xl font-normal text-center mb-16 text-gray-900 dark:text-white">
             {t('projects.title')}
           </ScrollFloatText>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
-              {
-                title: t('projects.portfolio.title'),
-                description: t('projects.portfolio.description'),
-                github: "https://github.com/CamiloAndresDG/CamiloAndresDG.github.io",
-                icon: "/LogoPortafolio.png",
-                tags: [
-                  t('projects.tags.portfolio.react'),
-                  t('projects.tags.portfolio.typescript'),
-                  t('projects.tags.portfolio.tailwind'),
-                  t('projects.tags.portfolio.framer'),
-                  t('projects.tags.portfolio.i18n'),
-                  t('projects.tags.portfolio.responsive')
-                ]
-              },
               {
                 title: t('projects.climateloop.title'),
                 description: t('projects.climateloop.description'),
@@ -705,6 +775,20 @@ function App() {
                   t('projects.tags.climateloop.cloudml'),
                   t('projects.tags.climateloop.alerts'),
                   t('projects.tags.climateloop.cv')
+                ]
+              },
+              {
+                title: t('projects.portfolio.title'),
+                description: t('projects.portfolio.description'),
+                github: "https://github.com/CamiloAndresDG/CamiloAndresDG.github.io",
+                icon: "/LogoPortafolio.png",
+                tags: [
+                  t('projects.tags.portfolio.react'),
+                  t('projects.tags.portfolio.typescript'),
+                  t('projects.tags.portfolio.tailwind'),
+                  t('projects.tags.portfolio.framer'),
+                  t('projects.tags.portfolio.i18n'),
+                  t('projects.tags.portfolio.responsive')
                 ]
               },
               {
@@ -844,14 +928,14 @@ function App() {
       <AnimatedSection delay={0.6}>
         <motion.section 
           id="interests" 
-          className="py-20 bg-gray-50 dark:bg-gray-800"
+          className="py-20 bg-white dark:bg-gray-900"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
         <div className="max-w-6xl mx-auto px-4">
-            <ScrollFloatText className="text-3xl font-light text-center mb-16 text-gray-900 dark:text-white">
+            <ScrollFloatText className="text-3xl font-normal text-center mb-16 text-gray-900 dark:text-white">
               {t('interests.title')}
             </ScrollFloatText>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -899,14 +983,14 @@ function App() {
 
       <motion.section 
         id="contact" 
-        className="py-20 bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+        className="py-20 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
         viewport={{ once: true }}
       >
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <ScrollFloatText className="text-3xl font-light mb-8">
+          <ScrollFloatText className="text-3xl font-normal mb-8">
             {t('contact.title')}
           </ScrollFloatText>
           <motion.p 

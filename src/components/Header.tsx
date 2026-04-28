@@ -50,7 +50,7 @@ function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'experience', 'latest_project', 'interests', 'contact'];
+      const sections = ['home', 'about', 'experience', 'certifications', 'latest_project', 'projects', 'interests', 'contact'];
       const current = sections.find(section => {
         const element = document.getElementById(section);
         if (element) {
@@ -174,7 +174,8 @@ function Header() {
             {[
               { id: 'about', key: 'about' },
               { id: 'experience', key: 'experience' },
-              { id: 'latest_project', key: 'projects' },
+              { id: 'certifications', key: 'certifications' },
+              { id: 'projects', key: 'projects' },
               { id: 'interests', key: 'interests' },
               { id: 'contact', key: 'contact' }
             ].map(({ id, key }) => (
@@ -337,7 +338,8 @@ function Header() {
               {[
                 { id: 'about', key: 'about' },
                 { id: 'experience', key: 'experience' },
-                { id: 'latest_project', key: 'projects' },
+                { id: 'certifications', key: 'certifications' },
+                { id: 'projects', key: 'projects' },
                 { id: 'interests', key: 'interests' },
                 { id: 'contact', key: 'contact' }
               ].map(({ id, key }) => (

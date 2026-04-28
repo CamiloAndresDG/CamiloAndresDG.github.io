@@ -3,6 +3,7 @@ export default {
     home: 'Startseite',
     about: 'Über mich',
     experience: 'Erfahrung',
+    certifications: 'Zertifizierungen',
     projects: 'Projekte',
     interests: 'Interessen',
     contact: 'Kontakt',
@@ -44,6 +45,30 @@ export default {
       title: 'Data & Analytics Consultant',
       period: 'Jan 2022 - Okt 2023',
       description: 'Entwickelte ETL-Lösungen für die Verarbeitung strukturierter, unstrukturierter und geospatialer Daten und verbesserte Effizienz und Verarbeitungszeiten. Implementierte Machine-Learning-Modelle zur Optimierung der Entscheidungsfindung und Automatisierung von Workflows. Trug zur Entwicklung cloudbasierter Lösungen (Azure) bei und unterstützte Datentransformation und Echtzeitanalytik.'
+    }
+  },
+  certifications: {
+    title: 'Zertifizierungen',
+    viewCertification: 'Zertifikat ansehen',
+    databricksProfessional: {
+      title: 'Databricks Certified Data Engineer Professional',
+      issuer: 'Databricks'
+    },
+    databricksAssociate: {
+      title: 'Databricks Certified Data Engineer Associate',
+      issuer: 'Databricks'
+    },
+    databricksMlAssociate: {
+      title: 'Databricks Certified Machine Learning Associate',
+      issuer: 'Databricks'
+    },
+    azureFundamentals: {
+      title: 'Azure Fundamentals',
+      issuer: 'Microsoft'
+    },
+    linguaskill: {
+      title: 'Linguaskill B2',
+      issuer: 'Cambridge English'
     }
   },
   projects: {
@@ -191,7 +216,7 @@ export default {
     location: 'Madrid, Spanien'
   },
   footer: {
-    copyright: 'Copyright © Camilo Diaz 2025',
+    copyright: 'Copyright © Camilo Diaz 2026',
     credits: 'Inspiriert von',
     theme: {
       light: 'Heller Modus',
