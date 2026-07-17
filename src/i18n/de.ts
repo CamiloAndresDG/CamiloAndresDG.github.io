@@ -20,7 +20,7 @@ export default {
     title: 'Über mich',
     greeting: 'Hallo, ich bin Camilo Diaz.',
     description1: 'Ich spezialisiere mich darauf, Unternehmen beim Entwurf, Aufbau und der Optimierung skalierbarer Datenplattformen zu helfen. Meine Kernkompetenz liegt in der Datentechnik mit einem starken Fokus auf Databricks, wo ich robuste ETL/ELT-Pipelines entwickle, bewährte Praktiken für Datenqualität und -governance implementiere und Teams dabei helfe, echten Wert aus ihren Daten zu extrahieren. Ich bringe auch ergänzende Erfahrung in der Datenwissenschaft mit, was es mir ermöglicht, bei Bedarf Engineering mit fortgeschrittener Analytik zu verbinden.',
-    description2: 'Mit mehr als vier Jahren Erfahrung in Datentechnik und -analytik habe ich als Berater in Sektoren wie Agrarwirtschaft, Gesundheitswesen, Energie, Telekommunikation, Bankwesen und Automobilindustrie gearbeitet. Ich habe einen Master in Datenwissenschaft, Big Data und Künstlicher Intelligenz an der <a href="https://www.ucm.es/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">Complutense-Universität Madrid</a>, was meine Fähigkeit weiter stärkt, End-to-End-Datenlösungen zu entwerfen—von der Aufnahme und Transformation bis hin zur Modellierung, Automatisierung und Visualisierung.',
+    description2: 'Mit mehr als fünf Jahren Erfahrung in Datentechnik und -analytik habe ich als Berater in Sektoren wie Agrarwirtschaft, Gesundheitswesen, Energie, Telekommunikation, Bankwesen und Automobilindustrie gearbeitet. Ich habe einen Master in Datenwissenschaft, Big Data und Künstlicher Intelligenz an der <a href="https://www.ucm.es/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">Complutense-Universität Madrid</a>, was meine Fähigkeit weiter stärkt, End-to-End-Datenlösungen zu entwerfen—von der Aufnahme und Transformation bis hin zur Modellierung, Automatisierung und Visualisierung.',
     description3: 'Wenn Sie Unterstützung beim Aufbau skalierbarer Datenarchitekturen, der Verbesserung Ihrer Databricks-Workflows oder der Implementierung datengetriebener Lösungen benötigen, bin ich hier, um zu helfen.'
   },
   experience: {
@@ -57,6 +57,10 @@ export default {
     databricksAssociate: {
       title: 'Databricks Certified Data Engineer Associate',
       issuer: 'Databricks'
+    },
+    azureDatabricksDataEngineerAssociate: {
+      title: 'Azure Databricks Data Engineer Associate',
+      issuer: 'Microsoft'
     },
     databricksMlAssociate: {
       title: 'Databricks Certified Machine Learning Associate',

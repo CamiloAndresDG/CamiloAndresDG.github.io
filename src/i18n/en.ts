@@ -20,7 +20,7 @@ export default {
     title: 'About Me',
     greeting: 'Hi, I\'m Camilo Diaz.',
     description1: 'I specialize in helping companies design, build, and optimize scalable data platforms. My core expertise is in data engineering with a strong focus on Databricks, where I develop robust ETL/ELT pipelines, implement best practices for data quality and governance, and enable teams to extract real value from their data. I also bring complementary experience in data science, allowing me to bridge engineering with advanced analytics when needed.',
-    description2: 'With more than four years of experience in data engineering and analytics, I have worked as a consultant across sectors such as agribusiness, healthcare, energy, telecommunications, banking and automotive. I hold a Master\'s in Data Science, Big Data, and Artificial Intelligence at the <a href="https://www.ucm.es/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">Complutense University of Madrid</a>, further strengthening my ability to design end-to-end data solutions—from ingestion and transformation to modeling, automation, and visualization.',
+    description2: 'With more than five years of experience in data engineering and analytics, I have worked as a consultant across sectors such as agribusiness, healthcare, energy, telecommunications, banking and automotive. I hold a Master\'s in Data Science, Big Data, and Artificial Intelligence at the <a href="https://www.ucm.es/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">Complutense University of Madrid</a>, further strengthening my ability to design end-to-end data solutions—from ingestion and transformation to modeling, automation, and visualization.',
     description3: 'If you need support building scalable data architectures, improving your Databricks workflows, or implementing data-driven solutions, I\'m here to help.'
   },
   experience: {
@@ -57,6 +57,10 @@ export default {
     databricksAssociate: {
       title: 'Databricks Certified Data Engineer Associate',
       issuer: 'Databricks'
+    },
+    azureDatabricksDataEngineerAssociate: {
+      title: 'Azure Databricks Data Engineer Associate',
+      issuer: 'Microsoft'
     },
     databricksMlAssociate: {
       title: 'Databricks Certified Machine Learning Associate',

@@ -20,7 +20,7 @@ export default {
     title: 'À propos de moi',
     greeting: 'Salut, je suis Camilo Diaz.',
     description1: 'Je me spécialise dans l\'aide aux entreprises pour concevoir, construire et optimiser des plateformes de données évolutives. Mon expertise principale est l\'ingénierie des données avec un fort accent sur Databricks, où je développe des pipelines ETL/ELT robustes, implémente les meilleures pratiques pour la qualité et la gouvernance des données, et permet aux équipes d\'extraire une valeur réelle de leurs données. J\'apporte également une expérience complémentaire en science des données, me permettant de faire le lien entre l\'ingénierie et l\'analytique avancée lorsque nécessaire.',
-    description2: 'Avec plus de quatre ans d\'expérience en ingénierie et analytique des données, j\'ai travaillé comme consultant dans des secteurs tels que l\'agro-industrie, la santé, l\'énergie, les télécommunications, la banque et l\'automobile. Je détiens un Master en Science des Données, Big Data et Intelligence Artificielle à l\'<a href="https://www.ucm.es/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">Université Complutense de Madrid</a>, renforçant davantage ma capacité à concevoir des solutions de données de bout en bout—de l\'ingestion et la transformation à la modélisation, l\'automatisation et la visualisation.',
+    description2: 'Avec plus de cinq ans d\'expérience en ingénierie et analytique des données, j\'ai travaillé comme consultant dans des secteurs tels que l\'agro-industrie, la santé, l\'énergie, les télécommunications, la banque et l\'automobile. Je détiens un Master en Science des Données, Big Data et Intelligence Artificielle à l\'<a href="https://www.ucm.es/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">Université Complutense de Madrid</a>, renforçant davantage ma capacité à concevoir des solutions de données de bout en bout—de l\'ingestion et la transformation à la modélisation, l\'automatisation et la visualisation.',
     description3: 'Si vous avez besoin d\'aide pour construire des architectures de données évolutives, améliorer vos flux de travail Databricks ou implémenter des solutions basées sur les données, je suis là pour vous aider.'
   },
   experience: {
@@ -57,6 +57,10 @@ export default {
     databricksAssociate: {
       title: 'Databricks Certified Data Engineer Associate',
       issuer: 'Databricks'
+    },
+    azureDatabricksDataEngineerAssociate: {
+      title: 'Azure Databricks Data Engineer Associate',
+      issuer: 'Microsoft'
     },
     databricksMlAssociate: {
       title: 'Databricks Certified Machine Learning Associate',
