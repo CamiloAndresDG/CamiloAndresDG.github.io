@@ -607,7 +607,7 @@ function App() {
               {
                 title: t('certifications.azureDatabricksDataEngineerAssociate.title'),
                 issuer: t('certifications.azureDatabricksDataEngineerAssociate.issuer'),
-                link: 'https://learn.microsoft.com/en-us/users/camiloandrsdazgmez-7860/credentials/7ce07c410f9b8aa0?ref=https%3A%2F%2Fwww.linkedin.com%2F',
+                link: 'https://learn.microsoft.com/en-gb/users/camiloandrsdazgmez-7860/credentials/d094d668e7ceb8bb?ref=https%3A%2F%2Fwww.linkedin.com%2F',
                 badge: 'https://learn.microsoft.com/en-us/media/learn/certification/badges/microsoft-certified-associate-badge.svg'
               },
               {
