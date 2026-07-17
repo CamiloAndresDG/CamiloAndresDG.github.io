@@ -605,6 +605,12 @@ function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {[
               {
+                title: t('certifications.azureDatabricksDataEngineerAssociate.title'),
+                issuer: t('certifications.azureDatabricksDataEngineerAssociate.issuer'),
+                link: 'https://learn.microsoft.com/en-us/users/camiloandrsdazgmez-7860/credentials/7ce07c410f9b8aa0?ref=https%3A%2F%2Fwww.linkedin.com%2F',
+                badge: 'https://learn.microsoft.com/en-us/media/learn/certification/badges/microsoft-certified-associate-badge.svg'
+              },
+              {
                 title: t('certifications.databricksMlAssociate.title'),
                 issuer: t('certifications.databricksMlAssociate.issuer'),
                 link: 'https://credentials.databricks.com/6773e831-c0b5-4c95-8e74-10e7d52ecad2#acc.3VbhDkJX',
@@ -632,7 +638,7 @@ function App() {
                 title: t('certifications.linguaskill.title'),
                 issuer: t('certifications.linguaskill.issuer'),
                 link: 'https://www.cambridgeenglish.org/es/exams-and-tests/',
-                badge: 'https://vectorseek.com/wp-content/uploads/2023/08/Cambridge-English-Language-Assessment-Logo-Vector.svg-.png',
+                badge: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5aHYnVYeo3NNYk3H84l1J-xtaaMdLZh_E3da_bn5l1t8jJYbuWFdQWkh8&s=10',
                 whiteBackground: true
               }
             ].map((certification, index) => (
