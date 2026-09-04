@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Github, Linkedin, Mail, ChevronDown, ExternalLink, Code2, MapPin, Dumbbell, Music, Palette, Plane, Camera, Code, Heart, ChefHat, Rocket, Calendar } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
+import { useTheme } from './hooks/useTheme';
 import Map from './components/Map';
 import Footer from './components/Footer';
 import Header from './components/Header';
@@ -27,6 +28,13 @@ function BackgroundAnimation() {
     angle: number;
   }>>([]);
   const prefersReducedMotion = useReducedMotion();
+  const { theme } = useTheme();
+  // Read fresh on every animation frame instead of retriggering the mount
+  // effect below, so the canvas re-tints immediately on theme toggle.
+  const themeRef = useRef(theme);
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -66,8 +74,13 @@ function BackgroundAnimation() {
       }
     };
 
+    // slate-400 on the dark canvas, slate-500 on the light one — both hold
+    // ~3:1 contrast against their background without overpowering the text.
+    const particleRGB = () => (themeRef.current === 'dark' ? '148, 163, 184' : '100, 116, 139');
+
     const connect = () => {
-      const lineColor = (distance: number) => `rgba(148, 163, 184, ${1 - distance / 120})`;
+      const rgb = particleRGB();
+      const lineColor = (distance: number) => `rgba(${rgb}, ${1 - distance / 120})`;
 
       for (let i = 0; i < particlesRef.current.length; i++) {
         for (let j = i; j < particlesRef.current.length; j++) {
@@ -118,7 +131,7 @@ function BackgroundAnimation() {
         }
 
         ctx.beginPath();
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
+        ctx.fillStyle = `rgba(${particleRGB()}, 0.8)`;
         ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
         ctx.fill();
       });
@@ -131,7 +144,7 @@ function BackgroundAnimation() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       particlesRef.current.forEach(particle => {
         ctx.beginPath();
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
+        ctx.fillStyle = `rgba(${particleRGB()}, 0.8)`;
         ctx.arc(particle.baseX, particle.baseY, particle.radius, 0, Math.PI * 2);
         ctx.fill();
       });
@@ -164,7 +177,7 @@ function BackgroundAnimation() {
           clickX + Math.cos(angle) * length,
           clickY + Math.sin(angle) * length
         );
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.strokeStyle = themeRef.current === 'dark' ? 'rgba(255, 255, 255, 0.5)' : 'rgba(30, 41, 59, 0.5)';
         ctx.lineWidth = 2;
         ctx.stroke();
       }
@@ -218,13 +231,16 @@ function BackgroundAnimation() {
       canvas.removeEventListener('click', handleClick);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [prefersReducedMotion]);
+    // `theme` is included so the reduced-motion static frame redraws in the
+    // new tint on toggle; the live loop already re-tints every frame via
+    // themeRef without needing this effect to rerun.
+  }, [prefersReducedMotion, theme]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="absolute inset-0 w-full h-full bg-gray-900"
+      className="absolute inset-0 w-full h-full bg-white dark:bg-gray-900"
     />
   );
 }
@@ -317,7 +333,7 @@ function App() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <ScrollFloatText as="h1" className="text-6xl md:text-7xl font-semibold tracking-tight text-white mb-8">
+          <ScrollFloatText as="h1" className="text-6xl md:text-7xl font-semibold tracking-tight text-gray-900 dark:text-white mb-8">
             Camilo
             <motion.span
               className="inline-block mx-4"
@@ -335,7 +351,7 @@ function App() {
           </ScrollFloatText>
           
           <motion.p
-            className="text-xl text-white/90 mb-8 leading-relaxed max-w-2xl mx-auto"
+            className="text-xl text-gray-700 dark:text-white/90 mb-8 leading-relaxed max-w-2xl mx-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.6 }}
@@ -401,7 +417,7 @@ function App() {
 
           <motion.button
             onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' })}
-            className="mt-12 p-2 rounded-full text-white/60 hover:text-white transition-colors"
+            className="mt-12 p-2 rounded-full text-gray-400 hover:text-gray-900 dark:text-white/60 dark:hover:text-white transition-colors"
             aria-label={t('header.about')}
             animate={prefersReducedMotion ? {} : { y: [0, 10, 0] }}
             transition={{ duration: 1.5, repeat: prefersReducedMotion ? 0 : Infinity }}

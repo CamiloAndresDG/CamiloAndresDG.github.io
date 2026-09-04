@@ -143,19 +143,8 @@ function Header() {
     visible: { scaleX: 1 }
   };
 
-  // The hero band is intentionally always-dark (canvas + white text), so the
-  // header borrows its palette while "home" is the active section instead of
-  // sitting as a translucent white bar over dark content.
-  const isOverHero = activeSection === 'home';
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-sm border-b transition-colors duration-300 ${
-        isOverHero
-          ? 'bg-gray-900/60 border-transparent'
-          : 'bg-white/80 dark:bg-gray-900/80 border-gray-200 dark:border-gray-700'
-      }`}
-    >
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700">
       {/* Scroll Progress Bar */}
       <motion.div
         className="absolute top-0 left-0 h-0.5 bg-blue-500"
@@ -200,10 +189,8 @@ function Header() {
                   onClick={() => scrollToSection(id)}
                   className={`min-h-11 flex items-center transition-colors relative ${
                     activeSection === id
-                      ? isOverHero ? 'text-blue-300' : 'text-blue-600 dark:text-blue-400'
-                      : isOverHero
-                        ? 'text-white/75 hover:text-white'
-                        : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                      ? 'text-blue-600 dark:text-blue-400'
+                      : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
                   }`}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -211,7 +198,7 @@ function Header() {
                   {t(`header.${key}`)}
                   {activeSection === id && (
                     <motion.div
-                      className={`absolute bottom-2 left-0 w-full h-0.5 rounded-full ${isOverHero ? 'bg-blue-300' : 'bg-blue-600 dark:bg-blue-400'}`}
+                      className="absolute bottom-2 left-0 w-full h-0.5 rounded-full bg-blue-600 dark:bg-blue-400"
                       variants={underlineVariants}
                       initial="hidden"
                       animate="visible"
@@ -228,7 +215,7 @@ function Header() {
             <Tooltip text={theme === 'dark' ? t('header.lightMode') : t('header.darkMode')}>
               <motion.button
                 onClick={toggleTheme}
-                className={`p-2 rounded-lg transition-colors ${isOverHero ? 'text-white/75 hover:text-white hover:bg-white/10' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'}`}
+                className="p-2 rounded-lg transition-colors text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                 aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                 whileHover={{ scale: 1.1, rotate: 15 }}
                 whileTap={{ scale: 0.9 }}
@@ -242,7 +229,7 @@ function Header() {
               <Tooltip text={t('header.selectLanguage')}>
                 <motion.button
                   onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-                  className={`p-2 rounded-lg transition-colors flex items-center gap-1 ${isOverHero ? 'text-white/75 hover:text-white hover:bg-white/10' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'}`}
+                  className="p-2 rounded-lg transition-colors flex items-center gap-1 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                   aria-label="Select language"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
@@ -316,7 +303,7 @@ function Header() {
             <Tooltip text={t('header.menu')}>
               <motion.button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className={`md:hidden p-2 rounded-lg transition-colors ${isOverHero ? 'text-white/75 hover:text-white hover:bg-white/10' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'}`}
+                className="md:hidden p-2 rounded-lg transition-colors text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                 aria-label="Toggle menu"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
