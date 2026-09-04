@@ -10,8 +10,44 @@ html.dark {
   color-scheme: dark;
 }
 
+@layer base {
+  body {
+    @apply font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.blue.500');
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: theme('colors.blue.500 / 30%');
+    color: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 .social-icon {
   @apply w-12 h-12 flex items-center justify-center rounded-full transition-colors border-none;
+}
+
+/* Single pill style shared by experience tags, project tags, and interest
+   tags — previously three slightly different implementations. */
+.tag-pill {
+  @apply px-2 py-1 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-200 text-xs rounded transition-transform hover:scale-105;
 }
 
 .social-icon.github {

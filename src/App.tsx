@@ -1,9 +1,7 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { Github, Linkedin, Mail, ChevronDown, ExternalLink, Code2, Languages, MapPin, Sun, Moon, Dumbbell, Music, Palette, Plane, Camera, Code, Heart, ChefHat, Rocket, Calendar } from 'lucide-react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { Github, Linkedin, Mail, ChevronDown, ExternalLink, Code2, MapPin, Dumbbell, Music, Palette, Plane, Camera, Code, Heart, ChefHat, Rocket, Calendar } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useTheme } from './hooks/useTheme';
-import { useLanguage } from './hooks/useLanguage';
+import { motion, useReducedMotion } from 'framer-motion';
 import Map from './components/Map';
 import Footer from './components/Footer';
 import Header from './components/Header';
@@ -17,7 +15,7 @@ function BackgroundAnimation() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
   const timeRef = useRef(0);
-  const { theme } = useTheme();
+  const rafRef = useRef<number>();
   const particlesRef = useRef<Array<{
     x: number;
     y: number;
@@ -28,6 +26,7 @@ function BackgroundAnimation() {
     speed: number;
     angle: number;
   }>>([]);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -47,7 +46,9 @@ function BackgroundAnimation() {
       handleResize();
       particlesRef.current = [];
 
-      const numberOfParticles = (canvas.width * canvas.height) / 9000;
+      // Capped so the O(n²) line-connect pass below stays cheap on large
+      // or high-DPI viewports instead of scaling unbounded with area.
+      const numberOfParticles = Math.min((canvas.width * canvas.height) / 9000, 90);
       for (let i = 0; i < numberOfParticles; i++) {
         const radius = Math.random() * 2 + 1;
         const x = Math.random() * canvas.width;
@@ -66,8 +67,7 @@ function BackgroundAnimation() {
     };
 
     const connect = () => {
-      const particleColor = 'rgba(75, 85, 99, 0.8)';
-      const lineColor = (distance: number) => `rgba(75, 85, 99, ${1 - distance / 120})`;
+      const lineColor = (distance: number) => `rgba(148, 163, 184, ${1 - distance / 120})`;
 
       for (let i = 0; i < particlesRef.current.length; i++) {
         for (let j = i; j < particlesRef.current.length; j++) {
@@ -118,13 +118,24 @@ function BackgroundAnimation() {
         }
 
         ctx.beginPath();
-        ctx.fillStyle = 'rgba(75, 85, 99, 0.8)';
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
         ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
         ctx.fill();
       });
 
       connect();
-      requestAnimationFrame(animate);
+      rafRef.current = requestAnimationFrame(animate);
+    };
+
+    const drawStaticFrame = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesRef.current.forEach(particle => {
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
+        ctx.arc(particle.baseX, particle.baseY, particle.radius, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      connect();
     };
 
     const handleMouseMove = (event: MouseEvent) => {
@@ -178,23 +189,41 @@ function BackgroundAnimation() {
       });
     };
 
+    const handleVisibility = () => {
+      if (document.hidden) {
+        if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      } else if (!prefersReducedMotion) {
+        rafRef.current = requestAnimationFrame(animate);
+      }
+    };
+
     window.addEventListener('resize', handleResize);
-    canvas.addEventListener('mousemove', handleMouseMove);
-    canvas.addEventListener('click', handleClick);
+    document.addEventListener('visibilitychange', handleVisibility);
+    if (!prefersReducedMotion) {
+      canvas.addEventListener('mousemove', handleMouseMove);
+      canvas.addEventListener('click', handleClick);
+    }
 
     init();
-    animate();
+    if (prefersReducedMotion) {
+      drawStaticFrame();
+    } else {
+      animate();
+    }
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', handleVisibility);
       canvas.removeEventListener('mousemove', handleMouseMove);
       canvas.removeEventListener('click', handleClick);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, []);
+  }, [prefersReducedMotion]);
 
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="absolute inset-0 w-full h-full bg-gray-900"
     />
   );
@@ -202,8 +231,7 @@ function BackgroundAnimation() {
 
 function App() {
   const { t } = useTranslation();
-  const [activeSection, setActiveSection] = useState('home');
-  const { theme } = useTheme();
+  const prefersReducedMotion = useReducedMotion();
   const [interestImages, setInterestImages] = useState<{
     [key: string]: Array<{ url: string; alt: string; description: string; }>;
   }>({});
@@ -262,11 +290,13 @@ function App() {
   ], [t, interestImages]);
 
   useEffect(() => {
+    // Section navigation is handled by Header's scrollToSection; this only
+    // covers stray in-page "#anchor" links elsewhere in the content.
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(this: HTMLAnchorElement, e: Event) {
         e.preventDefault();
         const href = this.getAttribute('href');
-        if (href) {
+        if (href && href !== '#') {
           document.querySelector(href)?.scrollIntoView({
             behavior: 'smooth'
           });
@@ -287,26 +317,25 @@ function App() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <ScrollFloatText className="text-6xl font-normal text-white dark:text-white mb-8">
+          <ScrollFloatText as="h1" className="text-6xl md:text-7xl font-semibold tracking-tight text-white mb-8">
             Camilo
-            <motion.div 
+            <motion.span
               className="inline-block mx-4"
               initial={{ rotate: -10, scale: 0 }}
               animate={{ rotate: 0, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
               <img
-                src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/People/Astronaut.png"
-                alt="Astronaut Programmer"
-                className="w-24 h-24 inline-block"
-                loading="lazy"
+                src="/images/astronaut.png"
+                alt=""
+                className="w-20 h-20 md:w-24 md:h-24 inline-block align-middle"
               />
-            </motion.div>
+            </motion.span>
             Diaz
           </ScrollFloatText>
           
-          <motion.p 
-            className="text-xl text-white dark:text-white mb-8 leading-relaxed"
+          <motion.p
+            className="text-xl text-white/90 mb-8 leading-relaxed max-w-2xl mx-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.6 }}
@@ -320,55 +349,64 @@ function App() {
             transition={{ duration: 0.8, delay: 0.8 }}
           />
           
-          <motion.div 
-            className="flex text-white dark:text-white justify-center gap-8 mb-12"
+          <motion.div
+            className="flex justify-center gap-8 mb-12"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 1 }}
           >
-            <motion.a 
-              href="https://github.com/CamiloAndresDG" 
+            <motion.a
+              href="https://github.com/CamiloAndresDG"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
               className="social-icon github"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
               <Github size={28} />
             </motion.a>
-            <motion.a 
-              href="https://www.linkedin.com/in/camiloandresdg/" 
+            <motion.a
+              href="https://www.linkedin.com/in/camiloandresdg/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
               className="social-icon linkedin"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
               <Linkedin size={28} />
             </motion.a>
-            <motion.a 
-              href="mailto:camiloandres2288@hotmail.com" 
+            <motion.a
+              href="mailto:camiloandres2288@hotmail.com"
+              aria-label="Email"
               className="social-icon email"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
               <Mail size={28} />
             </motion.a>
-            <motion.a 
-              href="https://calendly.com/camiloandres2288/30min" 
+            <motion.a
+              href="https://calendly.com/camiloandres2288/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Calendly"
               className="social-icon calendly"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
-              target="_blank" 
-              rel="noopener noreferrer"
             >
               <Calendar size={28} />
             </motion.a>
           </motion.div>
 
           <motion.button
-            onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-            className="mt-12"
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
+            onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' })}
+            className="mt-12 p-2 rounded-full text-white/60 hover:text-white transition-colors"
+            aria-label={t('header.about')}
+            animate={prefersReducedMotion ? {} : { y: [0, 10, 0] }}
+            transition={{ duration: 1.5, repeat: prefersReducedMotion ? 0 : Infinity }}
           >
-            <ChevronDown size={36} className="text-gray-400 dark:text-gray-600" />
+            <ChevronDown size={36} />
           </motion.button>
         </motion.div>
       </section>
@@ -382,7 +420,7 @@ function App() {
         viewport={{ once: true }}
       >
         <div className="max-w-4xl mx-auto px-4">
-          <ScrollFloatText className="text-3xl font-normal text-center mb-16 text-gray-900 dark:text-white">
+          <ScrollFloatText as="h2" className="text-3xl font-semibold tracking-tight text-center mb-16 text-gray-900 dark:text-white">
             {t('about.title')}
           </ScrollFloatText>
           <motion.div 
@@ -466,14 +504,14 @@ function App() {
         viewport={{ once: true }}
       >
         <div className="max-w-4xl mx-auto px-4">
-          <ScrollFloatText className="text-3xl font-normal text-center mb-16 text-gray-900 dark:text-white">
+          <ScrollFloatText as="h2" className="text-3xl font-semibold tracking-tight text-center mb-16 text-gray-900 dark:text-white">
             {t('experience.title')}
           </ScrollFloatText>
           <div className="space-y-12">
             {[
               {
                 company: "Ultra Tendency",
-                logo: "https://media.licdn.com/dms/image/v2/C4D0BAQHIIO9g-VojKQ/company-logo_200_200/company-logo_200_200/0/1642706274260/ultra_tendency_logo?e=2147483647&v=beta&t=gbh7s_M5lpcbFDlExrvDZ4RUPT8e1I9aTMTaT96t0sU",
+                logo: "/images/logos/ultra-tendency.jpg",
                 website: "https://ultratendency.com/",
                 title: t('experience.ultraTendency.title'),
                 period: t('experience.ultraTendency.period'),
@@ -482,7 +520,7 @@ function App() {
               },
               {
                 company: "Qaracter",
-                logo: "https://media.licdn.com/dms/image/v2/D4D0BAQEu4mQIjaGb1A/company-logo_200_200/company-logo_200_200/0/1698059452188/qaracter___beyond_your_challenge_logo?e=2147483647&v=beta&t=ZhNEDFZoGoaAeLetLANZcXHBd9hXCyLldUV-5GLaiNg",
+                logo: "/images/logos/qaracter.jpg",
                 website: "https://www.qaracter.com/",
                 title: t('experience.qaracter.title'),
                 period: t('experience.qaracter.period'),
@@ -491,7 +529,7 @@ function App() {
               },
               {
                 company: "Publicis Sapient",
-                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/PS_Logo_RGB.svg/960px-PS_Logo_RGB.svg.png?_=20190329101720",
+                logo: "/images/logos/publicis-sapient.png",
                 website: "https://www.publicissapient.com/",
                 title: t('experience.publicis.title'),
                 period: t('experience.publicis.period'),
@@ -500,7 +538,7 @@ function App() {
               },
               {
                 company: "EY",
-                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/EY_logo_2019.svg/3840px-EY_logo_2019.svg.png",
+                logo: "/images/logos/ey.png",
                 website: "https://www.ey.com/",
                 title: t('experience.ey.title'),
                 period: t('experience.ey.period'),
@@ -513,21 +551,21 @@ function App() {
                 className="flex gap-6"
                 initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.2 }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
                 viewport={{ once: true }}
               >
-                <motion.div 
+                <motion.div
                   className="flex-shrink-0"
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <a 
+                  <a
                     href={job.website}
-                    target="_blank" 
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="w-12 h-12 flex items-center justify-center bg-white rounded-lg"
                   >
-                    <img 
+                    <img
                       src={job.logo}
                       alt={job.company}
                        className="w-10 h-10 object-contain"
@@ -535,52 +573,44 @@ function App() {
                   </a>
                 </motion.div>
               <div>
-                  <motion.h3 
+                  <motion.h3
                     className="text-xl font-medium text-gray-900 dark:text-white"
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.2 + 0.1 }}
+                    transition={{ duration: 0.3, delay: index * 0.08 + 0.1 }}
                     viewport={{ once: true }}
                   >
                     {job.title}
                   </motion.h3>
-                  <motion.p 
+                  <motion.p
                     className="text-gray-600 dark:text-gray-400 mb-2"
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.2 + 0.2 }}
+                    transition={{ duration: 0.3, delay: index * 0.08 + 0.15 }}
                     viewport={{ once: true }}
                   >
                     {job.period}
                   </motion.p>
-                  <motion.p 
+                  <motion.p
                     className="text-gray-600 dark:text-gray-400 mb-3"
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.2 + 0.3 }}
+                    transition={{ duration: 0.3, delay: index * 0.08 + 0.2 }}
                     viewport={{ once: true }}
                   >
                     {job.description}
                   </motion.p>
-                  <motion.div 
+                  <motion.div
                     className="flex flex-wrap gap-2"
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
-                    transition={{ duration: 0.3, delay: index * 0.2 + 0.4 }}
+                    transition={{ duration: 0.3, delay: index * 0.08 + 0.25 }}
                     viewport={{ once: true }}
                   >
-                    {job.tags.map((tag, tagIndex) => (
-                      <motion.span 
-                        key={tagIndex}
-                        className="px-2 py-1 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs rounded"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.2, delay: index * 0.2 + 0.4 + tagIndex * 0.1 }}
-                        viewport={{ once: true }}
-                        whileHover={{ scale: 1.05 }}
-                      >
+                    {job.tags.map((tag) => (
+                      <span key={tag} className="tag-pill">
                         {tag}
-                      </motion.span>
+                      </span>
                     ))}
                   </motion.div>
                 </div>
@@ -599,7 +629,7 @@ function App() {
         viewport={{ once: true }}
       >
         <div className="max-w-6xl mx-auto px-4">
-          <ScrollFloatText className="text-3xl font-normal text-center mb-16 text-gray-900 dark:text-white">
+          <ScrollFloatText as="h2" className="text-3xl font-semibold tracking-tight text-center mb-16 text-gray-900 dark:text-white">
             {t('certifications.title')}
           </ScrollFloatText>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -644,7 +674,7 @@ function App() {
                 title: t('certifications.linguaskill.title'),
                 issuer: t('certifications.linguaskill.issuer'),
                 link: 'https://www.cambridgeenglish.org/es/exams-and-tests/',
-                badge: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5aHYnVYeo3NNYk3H84l1J-xtaaMdLZh_E3da_bn5l1t8jJYbuWFdQWkh8&s=10',
+                badge: '/images/badges/linguaskill.png',
                 whiteBackground: true
               }
             ].map((certification, index) => (
@@ -695,7 +725,7 @@ function App() {
         viewport={{ once: true }}
       >
         <div className="max-w-6xl mx-auto px-4">
-          <ScrollFloatText className="text-3xl font-normal text-center mb-16 text-gray-900 dark:text-white">
+          <ScrollFloatText as="h2" className="text-3xl font-semibold tracking-tight text-center mb-16 text-gray-900 dark:text-white">
             {t('projects.featured.title')}
           </ScrollFloatText>
           <motion.div 
@@ -766,29 +796,11 @@ function App() {
         viewport={{ once: true }}
       >
         <div className="max-w-6xl mx-auto px-4">
-          <ScrollFloatText className="text-3xl font-normal text-center mb-16 text-gray-900 dark:text-white">
+          <ScrollFloatText as="h2" className="text-3xl font-semibold tracking-tight text-center mb-16 text-gray-900 dark:text-white">
             {t('projects.title')}
           </ScrollFloatText>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
-              {
-                title: t('projects.climateloop.title'),
-                description: t('projects.climateloop.description'),
-                github: "https://github.com/climateloop/technical-evaluation",
-                liveUrl: "https://climate-loop.com/",
-                liveUrlLabel: "View App",
-                icon: "https://raw.githubusercontent.com/climateloop/technical-evaluation/main/docs/assets/climateloop_transparent.png",
-                tags: [
-                  t('projects.tags.climateloop.python'),
-                  t('projects.tags.climateloop.ml'),
-                  t('projects.tags.climateloop.ai'),
-                  t('projects.tags.climateloop.iot'),
-                  t('projects.tags.climateloop.climate'),
-                  t('projects.tags.climateloop.cloudml'),
-                  t('projects.tags.climateloop.alerts'),
-                  t('projects.tags.climateloop.cv')
-                ]
-              },
               {
                 title: t('projects.portfolio.title'),
                 description: t('projects.portfolio.description'),
@@ -875,17 +887,17 @@ function App() {
               }
             ].map((project, index) => (
               <motion.div
-                key={index}
+                key={project.title}
                 className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.2 }}
+                transition={{ duration: 0.5, delay: Math.min(index, 3) * 0.1 }}
                 viewport={{ once: true }}
               >
                 <div className="relative h-64 w-full bg-gray-100 dark:bg-gray-600 p-4 flex items-center justify-center">
                   <div className="w-full h-full flex items-center justify-center">
-                    <img 
-                      src={project.icon} 
+                    <img
+                      src={project.icon}
                       alt={`${project.title} icon`}
                       className="w-full h-full object-contain"
                       loading="lazy"
@@ -900,35 +912,33 @@ function App() {
                   <h3 className="text-xl font-medium text-gray-900 dark:text-white mb-4">{project.title}</h3>
                   <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm">{project.description}</p>
                   <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tags.map((tag, tagIndex) => (
-                      <motion.span 
-                        key={tagIndex} 
-                        className="px-2 py-1 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-100 text-xs rounded"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.2, delay: tagIndex * 0.1 }}
-                        viewport={{ once: true }}
-                        whileHover={{ scale: 1.05 }}
-                      >
+                    {project.tags.map((tag) => (
+                      <span key={tag} className="tag-pill">
                         {tag}
-                      </motion.span>
+                      </span>
                     ))}
                   </div>
                   <div className="flex gap-4 flex-wrap">
                     {project.liveUrl && (
-                      <div 
-                        onClick={() => window.open(project.liveUrl, '_blank', 'noopener,noreferrer')}
-                        className="inline-flex items-center text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 cursor-pointer font-medium"
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 font-medium"
                       >
                         {project.liveUrlLabel}
                         <ExternalLink size={14} className="ml-1" />
-                      </div>
+                      </a>
                     )}
-                    <div 
-                      dangerouslySetInnerHTML={{ __html: t('projects.viewOnGithub') }}
-                      onClick={() => window.open(project.github, '_blank', 'noopener,noreferrer')}
-                      className="inline-flex items-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white cursor-pointer"
-                    />
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+                    >
+                      {t('projects.viewOnGithub')}
+                      <ExternalLink size={14} className="ml-1" />
+                    </a>
                   </div>
                 </div>
               </motion.div>
@@ -947,7 +957,7 @@ function App() {
           viewport={{ once: true }}
         >
         <div className="max-w-6xl mx-auto px-4">
-            <ScrollFloatText className="text-3xl font-normal text-center mb-16 text-gray-900 dark:text-white">
+            <ScrollFloatText as="h2" className="text-3xl font-semibold tracking-tight text-center mb-16 text-gray-900 dark:text-white">
               {t('interests.title')}
             </ScrollFloatText>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -974,10 +984,7 @@ function App() {
                     />
                     <div className="flex flex-wrap gap-2">
                       {interest.items.map((item, itemIndex) => (
-                        <span 
-                          key={itemIndex}
-                          className="px-2 py-1 bg-gray-50 dark:bg-gray-600 text-gray-600 dark:text-white text-xs rounded-md hover:scale-105 transition-transform"
-                        >
+                        <span key={itemIndex} className="tag-pill">
                           <span className="inline-flex items-center gap-1">
                             {item.icon}
                             {item.name}
@@ -1002,7 +1009,7 @@ function App() {
         viewport={{ once: true }}
       >
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <ScrollFloatText className="text-3xl font-normal mb-8">
+          <ScrollFloatText as="h2" className="text-3xl font-semibold tracking-tight mb-8">
             {t('contact.title')}
           </ScrollFloatText>
           <motion.p 
@@ -1023,7 +1030,7 @@ function App() {
             </motion.a>
           </motion.p>
           <motion.div 
-            className="flex justify-center gap-6 mb-12"
+            className="flex flex-wrap justify-center gap-4 sm:gap-6 mb-12"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
@@ -1067,7 +1074,10 @@ function App() {
             <MapPin size={20} className="mr-2" />
             <span>{t('contact.location')}</span>
           </div>
-          <div className="mb-8">
+          {/* overflow-hidden contains Leaflet's internal zoom-proxy element,
+              whose transform otherwise expands the page's scrollable width
+              on mobile viewports. */}
+          <div className="mb-8 rounded-lg overflow-hidden">
             <Map />
           </div>
         </div>

@@ -86,7 +86,7 @@ export default {
     },
     title: 'Personal Projects',
     viewProject: 'View Project',
-    viewOnGithub: '<a href="#" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">View on GitHub</a>',
+    viewOnGithub: 'View on GitHub',
     portfolio: {
       title: 'Portfolio Website',
       description: 'A modern, responsive portfolio website built with React, TypeScript, and Tailwind CSS. Features include dark mode support, multilingual capabilities (English and Spanish), smooth animations with Framer Motion, and a clean, professional design. The website showcases my projects, experience, and interests in an interactive and engaging way.'

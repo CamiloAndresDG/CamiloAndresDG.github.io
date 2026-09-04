@@ -48,6 +48,12 @@ function Header() {
     }
   }, [i18n]);
 
+  // Keep the document's declared language in sync with the active UI
+  // language, so assistive tech and browser translation pick the right voice.
+  useEffect(() => {
+    document.documentElement.lang = i18n.language;
+  }, [i18n.language]);
+
   useEffect(() => {
     const handleScroll = () => {
       const sections = ['home', 'about', 'experience', 'certifications', 'latest_project', 'projects', 'interests', 'contact'];
@@ -137,33 +143,43 @@ function Header() {
     visible: { scaleX: 1 }
   };
 
+  // The hero band is intentionally always-dark (canvas + white text), so the
+  // header borrows its palette while "home" is the active section instead of
+  // sitting as a translucent white bar over dark content.
+  const isOverHero = activeSection === 'home';
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-sm border-b transition-colors duration-300 ${
+        isOverHero
+          ? 'bg-gray-900/60 border-transparent'
+          : 'bg-white/80 dark:bg-gray-900/80 border-gray-200 dark:border-gray-700'
+      }`}
+    >
       {/* Scroll Progress Bar */}
-      <motion.div 
-        className="absolute top-0 left-0 h-0.5 bg-blue-600 dark:bg-blue-400"
+      <motion.div
+        className="absolute top-0 left-0 h-0.5 bg-blue-500"
         style={{ width: `${scrollProgress}%` }}
         animate={{ width: `${scrollProgress}%` }}
         transition={{ duration: 0.1 }}
       />
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <motion.div 
+          <motion.div
             className="flex items-center"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
             <Tooltip text={t('header.home')}>
-              <button 
-                onClick={() => scrollToSection('home')} 
+              <button
+                onClick={() => scrollToSection('home')}
                 className="flex items-center"
               >
                 <img
-                  className="h-28 w-auto"
+                  className="h-9 w-auto"
                   src="/LogoPortafolio.svg"
-                  alt="Portfolio Logo"
-                  loading="lazy"
+                  alt="Camilo Andres Diaz Gomez"
                 />
               </button>
             </Tooltip>
@@ -182,10 +198,12 @@ function Header() {
               <Tooltip key={id} text={t(`header.${key}`)}>
                 <motion.button
                   onClick={() => scrollToSection(id)}
-                  className={`transition-colors relative ${
+                  className={`min-h-11 flex items-center transition-colors relative ${
                     activeSection === id
-                      ? 'text-blue-600 dark:text-blue-400'
-                      : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                      ? isOverHero ? 'text-blue-300' : 'text-blue-600 dark:text-blue-400'
+                      : isOverHero
+                        ? 'text-white/75 hover:text-white'
+                        : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
                   }`}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -193,7 +211,7 @@ function Header() {
                   {t(`header.${key}`)}
                   {activeSection === id && (
                     <motion.div
-                      className="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 dark:bg-blue-400 rounded-full"
+                      className={`absolute bottom-2 left-0 w-full h-0.5 rounded-full ${isOverHero ? 'bg-blue-300' : 'bg-blue-600 dark:bg-blue-400'}`}
                       variants={underlineVariants}
                       initial="hidden"
                       animate="visible"
@@ -210,7 +228,7 @@ function Header() {
             <Tooltip text={theme === 'dark' ? t('header.lightMode') : t('header.darkMode')}>
               <motion.button
                 onClick={toggleTheme}
-                className="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                className={`p-2 rounded-lg transition-colors ${isOverHero ? 'text-white/75 hover:text-white hover:bg-white/10' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'}`}
                 aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                 whileHover={{ scale: 1.1, rotate: 15 }}
                 whileTap={{ scale: 0.9 }}
@@ -224,7 +242,7 @@ function Header() {
               <Tooltip text={t('header.selectLanguage')}>
                 <motion.button
                   onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-                  className="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors flex items-center gap-1"
+                  className={`p-2 rounded-lg transition-colors flex items-center gap-1 ${isOverHero ? 'text-white/75 hover:text-white hover:bg-white/10' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'}`}
                   aria-label="Select language"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
@@ -298,7 +316,7 @@ function Header() {
             <Tooltip text={t('header.menu')}>
               <motion.button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                className={`md:hidden p-2 rounded-lg transition-colors ${isOverHero ? 'text-white/75 hover:text-white hover:bg-white/10' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'}`}
                 aria-label="Toggle menu"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
