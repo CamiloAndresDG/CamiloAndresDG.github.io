@@ -58,6 +58,10 @@ export default {
       title: 'Databricks Certified Data Engineer Associate',
       issuer: 'Databricks'
     },
+    claudeCertifiedAssociateFoundations: {
+      title: 'Claude Certified Associate - Foundations',
+      issuer: 'Anthropic'
+    },
     azureDatabricksDataEngineerAssociate: {
       title: 'Azure Databricks Data Engineer Associate',
       issuer: 'Microsoft'

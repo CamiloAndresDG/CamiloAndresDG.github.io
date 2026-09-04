@@ -605,6 +605,12 @@ function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {[
               {
+                title: t('certifications.claudeCertifiedAssociateFoundations.title'),
+                issuer: t('certifications.claudeCertifiedAssociateFoundations.issuer'),
+                link: 'https://www.credly.com/badges/b9ca7383-9944-4c18-b86b-97387112e420/linked_in_profile',
+                badge: 'https://images.credly.com/images/a6387cbd-5ac1-4894-833a-da2cbc28587e/blob'
+              },
+              {
                 title: t('certifications.azureDatabricksDataEngineerAssociate.title'),
                 issuer: t('certifications.azureDatabricksDataEngineerAssociate.issuer'),
                 link: 'https://learn.microsoft.com/en-gb/users/camiloandrsdazgmez-7860/credentials/d094d668e7ceb8bb?ref=https%3A%2F%2Fwww.linkedin.com%2F',
