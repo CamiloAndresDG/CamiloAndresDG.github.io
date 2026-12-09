@@ -87,6 +87,11 @@ export default {
     title: 'Persönliche Projekte',
     viewProject: 'Projekt ansehen',
     viewOnGithub: 'Auf GitHub ansehen',
+    visitWebsite: 'Website besuchen',
+    kivvo: {
+      title: 'Kivvo',
+      description: 'Kivvo ist eine Webplattform, um Amateur-Sportspiele in Bogotá zu organisieren: Fußball, Padel, Tennis, Basketball und Volleyball. Man sucht einen Platz, bucht ihn und teilt einen Link in der Gruppe, und jeder Spieler bezahlt seinen Anteil. Sobald die Hälfte des Preises bezahlt ist, bestätigt sich die Buchung von selbst; wer lieber den ganzen Platz zahlt, kann das auch tun. Die Anlagen verwalten ihren Kalender am selben Ort, sodass sich Telefon- und App-Buchungen nie überschneiden. Ich baue es von Anfang bis Ende selbst; die Web-App ist online und die ersten Anlagen kommen gerade dazu.'
+    },
     portfolio: {
       title: 'Portfolio-Website',
       description: 'Eine moderne, responsive Portfolio-Website, erstellt mit React, TypeScript und Tailwind CSS. Zu den Funktionen gehören Dark-Mode-Unterstützung, mehrsprachige Funktionen (Englisch und Spanisch), sanfte Animationen mit Framer Motion und ein sauberes, professionelles Design. Die Website präsentiert meine Projekte, Erfahrungen und Interessen auf interaktive und ansprechende Weise.'

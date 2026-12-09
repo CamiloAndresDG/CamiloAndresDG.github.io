@@ -87,6 +87,11 @@ export default {
     title: 'Proyectos Personales',
     viewProject: 'Ver Proyecto',
     viewOnGithub: 'Ver en GitHub',
+    visitWebsite: 'Visitar sitio web',
+    kivvo: {
+      title: 'Kivvo',
+      description: 'Kivvo es una plataforma web para organizar partidos de deporte aficionado en Bogotá: fútbol, pádel, tenis, baloncesto y voleibol. Buscas la cancha, la reservas y compartes un enlace en el grupo, y cada jugador paga su cupo. Cuando se paga la mitad del precio la reserva se confirma sola, y si el organizador prefiere pagar toda la cancha, también puede. Las sedes gestionan su agenda en el mismo lugar, así que las reservas por teléfono y las de la app nunca se cruzan. Lo estoy construyendo de punta a punta; la web ya está en línea y se están sumando las primeras sedes.'
+    },
     portfolio: {
       title: 'Sitio Web de Portafolio',
       description: 'Un sitio web de portafolio moderno y responsivo construido con React, TypeScript y Tailwind CSS. Incluye soporte para modo oscuro, capacidades multilingües (inglés y español), animaciones suaves con Framer Motion y un diseño limpio y profesional. El sitio web muestra mis proyectos, experiencia e intereses de una manera interactiva y atractiva.'

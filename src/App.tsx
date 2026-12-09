@@ -328,13 +328,13 @@ function App() {
       <section id="home" className="relative min-h-screen flex items-center justify-center pt-16">
         <BackgroundAnimation />
         <motion.div 
-          className="relative max-w-3xl mx-auto px-4 text-center"
+          className="relative max-w-4xl mx-auto px-4 text-center"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <ScrollFloatText as="h1" className="text-6xl md:text-7xl font-semibold tracking-tight text-gray-900 dark:text-white mb-8">
-            Camilo Diaz
+          <ScrollFloatText as="h1" className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-balance text-gray-900 dark:text-white mb-8">
+            Camilo Andrés Díaz Gómez
           </ScrollFloatText>
           
           <motion.p
@@ -744,8 +744,8 @@ function App() {
               transition={{ duration: 0.2 }}
             >
               <img
-                src="https://raw.githubusercontent.com/climateloop/technical-evaluation/main/docs/assets/climateloop_transparent.png"
-                alt="Climate Loop"
+                src="/images/projects/kivvo.png"
+                alt="Kivvo landing page"
                 className="rounded-lg shadow-xl w-full"
                 loading="lazy"
               />
@@ -764,7 +764,7 @@ function App() {
                 transition={{ duration: 0.3, delay: 0.3 }}
                 viewport={{ once: true }}
               >
-                {t('projects.climateloop.title')}
+                {t('projects.kivvo.title')}
               </motion.h3>
               <motion.p 
                 className="text-gray-700 dark:text-gray-300 mb-6"
@@ -773,17 +773,24 @@ function App() {
                 transition={{ duration: 0.3, delay: 0.4 }}
                 viewport={{ once: true }}
               >
-                {t('projects.climateloop.description')}
+                {t('projects.kivvo.description')}
               </motion.p>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {['Next.js', 'TypeScript', 'Hono', 'Supabase', 'Cloudflare'].map((tag) => (
+                  <span key={tag} className="tag-pill">
+                    {tag}
+                  </span>
+                ))}
+              </div>
               <motion.a 
-                href="https://github.com/climateloop/technical-evaluation"
+                href="https://kivvo-web.camiloandres2288.workers.dev"
                 className="inline-flex items-center text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                {t('projects.viewProject')} <ExternalLink size={16} className="ml-2" />
+                {t('projects.visitWebsite')} <ExternalLink size={16} className="ml-2" />
               </motion.a>
             </motion.div>
           </motion.div>
@@ -804,6 +811,22 @@ function App() {
           </ScrollFloatText>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
+              {
+                title: t('projects.climateloop.title'),
+                description: t('projects.climateloop.description'),
+                github: "https://github.com/climateloop/technical-evaluation",
+                icon: "https://raw.githubusercontent.com/climateloop/technical-evaluation/main/docs/assets/climateloop_transparent.png",
+                tags: [
+                  t('projects.tags.climateloop.python'),
+                  t('projects.tags.climateloop.ml'),
+                  t('projects.tags.climateloop.ai'),
+                  t('projects.tags.climateloop.iot'),
+                  t('projects.tags.climateloop.climate'),
+                  t('projects.tags.climateloop.cloudml'),
+                  t('projects.tags.climateloop.alerts'),
+                  t('projects.tags.climateloop.cv')
+                ]
+              },
               {
                 title: t('projects.portfolio.title'),
                 description: t('projects.portfolio.description'),
