@@ -153,7 +153,7 @@ function Header() {
         transition={{ duration: 0.1 }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-10 2xl:px-16">
         <div className="flex justify-between items-center h-16">
           <motion.div
             className="flex items-center"
@@ -166,7 +166,7 @@ function Header() {
                 className="flex items-center"
               >
                 <img
-                  className="h-9 w-auto"
+                  className="h-9 lg:h-10 w-auto"
                   src="/LogoPortafolio.svg"
                   alt="Camilo Andres Diaz Gomez"
                 />
