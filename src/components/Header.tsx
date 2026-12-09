@@ -166,9 +166,15 @@ function Header() {
                 className="flex items-center"
               >
                 <img
-                  className="h-9 lg:h-10 w-auto"
-                  src="/LogoPortafolio.svg"
+                  className="h-9 lg:h-10 w-auto dark:hidden"
+                  src="/LogoPortafolio-light.svg"
                   alt="Camilo Andres Diaz Gomez"
+                />
+                <img
+                  className="h-9 lg:h-10 w-auto hidden dark:block"
+                  src="/LogoPortafolio.svg"
+                  alt=""
+                  aria-hidden="true"
                 />
               </button>
             </Tooltip>
