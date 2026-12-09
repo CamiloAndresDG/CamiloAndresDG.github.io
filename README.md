@@ -1,6 +1,6 @@
 <div align="center">
 
-# Camilo Díaz — Portfolio
+# Camilo Andres Diaz Gomez — Portfolio
 
 Personal site of a data engineer: experience, certifications and projects in one page.
 

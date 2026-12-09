@@ -335,7 +335,7 @@ function App() {
           transition={{ duration: 0.8 }}
         >
           <ScrollFloatText as="h1" className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-balance text-gray-900 dark:text-white mb-8">
-            Camilo Andrés Díaz Gómez
+            Camilo Andres Diaz Gomez
           </ScrollFloatText>
           
           <motion.p
