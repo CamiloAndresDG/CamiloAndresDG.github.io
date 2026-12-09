@@ -10,6 +10,8 @@ Personal site of a data engineer: experience, certifications and projects in one
 
 </div>
 
+![Portfolio home page](docs/screenshot.png)
+
 ## Overview
 
 A single-page portfolio built with React, TypeScript and Vite. It is available in English, Spanish, German and French, and has a light and a dark theme (light by default, and it remembers your choice).
