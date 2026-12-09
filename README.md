@@ -23,19 +23,6 @@ It's a single-page site built with React, TypeScript and Vite. It comes in Engli
 - Leaflet / react-leaflet for the map
 - Lucide for icons
 
-## Running it locally
-
-You need Node 20 or newer.
-
-```bash
-git clone https://github.com/CamiloAndresDG/CamiloAndresDG.github.io.git
-cd CamiloAndresDG.github.io
-npm install
-npm run dev
-```
-
-The dev server runs on http://localhost:5173. `npm run build` writes the production build to `dist/`, and `npm run preview` serves it.
-
 ## Project layout
 
 ```
