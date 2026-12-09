@@ -1,53 +1,67 @@
-# Camilo Diaz — portfolio
+<div align="center">
 
-Source for my personal site: [camiloandresdg.github.io](https://camiloandresdg.github.io). I'm a data engineer, and this is where I keep my experience, certifications and projects in one place.
+# Camilo Díaz — Portfolio
 
-It's a single-page site built with React, TypeScript and Vite. It comes in English, Spanish, German and French, and has a light and a dark theme (light by default, and it remembers what you pick).
+Personal site of a data engineer: experience, certifications and projects in one page.
 
-## What's on the page
+[![Live site](https://img.shields.io/badge/live-camiloandresdg.github.io-2563eb?style=flat-square)](https://camiloandresdg.github.io)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/CamiloAndresDG/CamiloAndresDG.github.io/deploy.yml?branch=main&label=deploy&style=flat-square)](https://github.com/CamiloAndresDG/CamiloAndresDG.github.io/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](License.md)
 
-- **Home**: intro, links to my profiles and a Calendly link if you want to book a call.
-- **About**: who I am and what I work on.
-- **Experience**: where I've worked and what I did there.
-- **Certifications**: cloud, data and language certificates, with their badges.
-- **Latest project** and **Projects**: things I've built, with links to the code.
-- **Interests**: hobbies and passions, each with a small photo carousel.
-- **Contact**: email, socials and a map.
+</div>
 
-## Stack
+## Overview
 
-- React 18 + TypeScript, bundled with Vite
-- Tailwind CSS for styling
-- Framer Motion for animation
-- i18next for translations (`src/i18n`)
-- Leaflet / react-leaflet for the map
-- Lucide for icons
+A single-page portfolio built with React, TypeScript and Vite. It is available in English, Spanish, German and French, and has a light and a dark theme (light by default, and it remembers your choice).
 
-## Project layout
+## Sections
+
+| Section | Content |
+| --- | --- |
+| Home | Introduction, links to my profiles and a Calendly link to book a call |
+| About | Who I am and what I work on |
+| Experience | Roles and companies, with what I did in each |
+| Certifications | Cloud, data and language certificates with their badges |
+| Latest project / Projects | Things I've built, with links to the code |
+| Interests | Hobbies and passions, each with a photo carousel |
+| Contact | Email, social links and a map |
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | React 18, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Animation | Framer Motion |
+| Internationalization | i18next, react-i18next |
+| Map | Leaflet, react-leaflet |
+| Icons | Lucide |
+| Hosting | GitHub Pages, deployed with GitHub Actions |
+
+## Project structure
 
 ```
 src/
-  App.tsx        page sections
-  components/    header, footer, carousel, map and other shared pieces
-  hooks/         theme and language state
-  i18n/          en, es, de and fr strings
-  utils/         image helpers
-public/          logos, badges and photos
+├── App.tsx          Page sections
+├── components/      Header, footer, carousel, map and other shared pieces
+├── hooks/           Theme and language state
+├── i18n/            English, Spanish, German and French strings
+└── utils/           Image helpers
+public/              Logos, badges and photos
 ```
 
 ## Deployment
 
-Every push to `main` triggers the GitHub Actions workflow in `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. There's nothing to do by hand.
+Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml), which installs dependencies, builds the site and publishes it to GitHub Pages.
 
-## Adding or changing text
+## Editing content
 
-All visible copy lives in `src/i18n/`. Each language has its own file, so if you edit a string in `en.ts`, make the same edit in `es.ts`, `de.ts` and `fr.ts`.
+All visible text lives in `src/i18n/`. Each language has its own file, so a change in `en.ts` needs the same change in `es.ts`, `de.ts` and `fr.ts`.
 
 ## License
 
-MIT, see [License.md](License.md).
+Released under the [MIT License](License.md).
 
 ## Contact
 
-- GitHub: [@CamiloAndresDG](https://github.com/CamiloAndresDG)
-- LinkedIn: [camiloandresdg](https://www.linkedin.com/in/camiloandresdg/)
+[GitHub](https://github.com/CamiloAndresDG) · [LinkedIn](https://www.linkedin.com/in/camiloandresdg/)
