@@ -334,20 +334,7 @@ function App() {
           transition={{ duration: 0.8 }}
         >
           <ScrollFloatText as="h1" className="text-6xl md:text-7xl font-semibold tracking-tight text-gray-900 dark:text-white mb-8">
-            Camilo
-            <motion.span
-              className="inline-block mx-4"
-              initial={{ rotate: -10, scale: 0 }}
-              animate={{ rotate: 0, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-            >
-              <img
-                src="/images/astronaut.png"
-                alt=""
-                className="w-20 h-20 md:w-24 md:h-24 inline-block align-middle"
-              />
-            </motion.span>
-            Diaz
+            Camilo Diaz
           </ScrollFloatText>
           
           <motion.p
