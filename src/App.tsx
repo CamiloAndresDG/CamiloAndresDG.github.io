@@ -246,7 +246,8 @@ function BackgroundAnimation() {
 }
 
 function App() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isMachineTranslated = i18n.language.startsWith('de') || i18n.language.startsWith('fr');
   const prefersReducedMotion = useReducedMotion();
   const [interestImages, setInterestImages] = useState<{
     [key: string]: Array<{ url: string; alt: string; description: string; }>;
@@ -344,7 +345,13 @@ function App() {
             transition={{ duration: 0.5, delay: 0.6 }}
             dangerouslySetInnerHTML={{ __html: t('intro.title') }}
           />
-          
+
+          {isMachineTranslated && (
+            <p className="text-sm text-gray-600 dark:text-gray-400 max-w-xl mx-auto mb-8" role="note">
+              {t('header.translationNotice')}
+            </p>
+          )}
+
           <motion.hr 
             className="w-32 mx-auto border-gray-300 dark:border-gray-600 mb-8"
             initial={{ width: 0 }}

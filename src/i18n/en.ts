@@ -10,7 +10,9 @@ export default {
     lightMode: 'Light Mode',
     darkMode: 'Dark Mode',
     selectLanguage: 'Select Language',
-    menu: 'Menu'
+    menu: 'Menu',
+    machineTranslated: 'Machine translated',
+    translationNotice: 'This translation is machine-generated and has not been reviewed by a native speaker. The original content is in English and Spanish.'
   },
   intro: {
     title: '👋 Hi! I\'m a bilingual data consultant specializing in <strong>data engineering, machine learning, and cloud solutions</strong>. I\'ve worked across multiple industries, building scalable data-driven solutions. Always learning, always innovating 💡',

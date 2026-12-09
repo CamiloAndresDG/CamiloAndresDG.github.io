@@ -289,6 +289,7 @@ function Header() {
                       whileTap={{ scale: 0.95 }}
                     >
                       Deutsch
+                      <span className="block text-xs text-gray-500 dark:text-gray-400">{t('header.machineTranslated')}</span>
                     </motion.button>
                     <motion.button
                       onClick={() => handleLanguageChange('fr')}
@@ -299,6 +300,7 @@ function Header() {
                       whileTap={{ scale: 0.95 }}
                     >
                       Français
+                      <span className="block text-xs text-gray-500 dark:text-gray-400">{t('header.machineTranslated')}</span>
                     </motion.button>
                   </motion.div>
                 )}

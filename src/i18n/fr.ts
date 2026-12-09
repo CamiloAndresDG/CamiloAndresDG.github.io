@@ -10,7 +10,9 @@ export default {
     lightMode: 'Mode Clair',
     darkMode: 'Mode Sombre',
     selectLanguage: 'Sélectionner la langue',
-    menu: 'Menu'
+    menu: 'Menu',
+    machineTranslated: 'Traduction automatique',
+    translationNotice: 'Cette traduction est automatique et n\'a pas été relue par un locuteur natif. Le contenu original est en anglais et en espagnol.'
   },
   intro: {
     title: '👋 Salut ! Je suis un consultant en données bilingue spécialisé dans <strong>l\'ingénierie des données, l\'apprentissage automatique et les solutions cloud</strong>. J\'ai travaillé dans plusieurs secteurs, développant des solutions évolutives basées sur les données. Toujours en apprentissage, toujours en innovation 💡',

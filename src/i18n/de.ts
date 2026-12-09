@@ -10,7 +10,9 @@ export default {
     lightMode: 'Heller Modus',
     darkMode: 'Dunkler Modus',
     selectLanguage: 'Sprache auswählen',
-    menu: 'Menü'
+    menu: 'Menü',
+    machineTranslated: 'Maschinell übersetzt',
+    translationNotice: 'Diese Übersetzung wurde maschinell erstellt und nicht von einem Muttersprachler geprüft. Die Originalinhalte gibt es auf Englisch und Spanisch.'
   },
   intro: {
     title: '👋 Hallo! Ich bin ein zweisprachiger Datenberater, spezialisiert auf <strong>Datentechnik, maschinelles Lernen und Cloud-Lösungen</strong>. Ich habe in verschiedenen Branchen gearbeitet und skalierbare datengetriebene Lösungen entwickelt. Immer lernend, immer innovativ 💡',
