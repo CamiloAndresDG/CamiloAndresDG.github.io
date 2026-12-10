@@ -645,6 +645,12 @@ function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {[
               {
+                title: t('certifications.databricksGenAiAssociate.title'),
+                issuer: t('certifications.databricksGenAiAssociate.issuer'),
+                link: 'https://credentials.databricks.com/0c1d21ec-0dfd-477f-bea8-49a98dee279c#acc.Qw72L3a1',
+                badge: '/images/badges/databricks-genai-engineer-associate.png'
+              },
+              {
                 title: t('certifications.claudeCertifiedAssociateFoundations.title'),
                 issuer: t('certifications.claudeCertifiedAssociateFoundations.issuer'),
                 link: 'https://www.credly.com/badges/b9ca7383-9944-4c18-b86b-97387112e420/linked_in_profile',

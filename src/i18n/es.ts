@@ -52,6 +52,10 @@ export default {
   certifications: {
     title: 'Certificaciones',
     viewCertification: 'Ver Certificacion',
+    databricksGenAiAssociate: {
+      title: 'Databricks Certified Generative AI Engineer Associate',
+      issuer: 'Databricks'
+    },
     databricksProfessional: {
       title: 'Databricks Certified Data Engineer Professional',
       issuer: 'Databricks'
